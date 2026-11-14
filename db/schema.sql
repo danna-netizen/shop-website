@@ -6,7 +6,7 @@
 -- ============================================================
 --
 --  HOW THE SIGN-UP WIZARD IS ENFORCED
---  The browser shows an 8-step wizard (in isiZulu), but the browser
+--  The browser shows an 8-step wizard, but the browser
 --  can be tampered with (inspect / console). So every step is
 --  checked HERE, on the server:
 --    1. Riddle               → start_registration() / answer_riddle()
@@ -137,7 +137,6 @@ create policy "ui_text readable by registered"
 -- kept in a server-side "ticket" identified by a random token. The
 -- browser only holds the token; riddle answers, captcha answers
 -- and the step flags never leave the server.
--- Error messages are in isiZulu, like the wizard.
 
 -- Older versions of the wizard — remove them (signatures changed).
 drop function if exists public.new_captcha();
@@ -162,16 +161,16 @@ create table if not exists public.riddles (
 alter table public.riddles enable row level security;
 revoke all on public.riddles from anon, authenticated;
 
--- Questions in isiZulu; answers accepted in isiZulu, English or Spanish.
+-- Answers accepted in English, Spanish or isiZulu.
 insert into public.riddles (id, question, answers) values
-  (1, 'Yini enokhiye abaningi kodwa engakwazi ukuvula ngisho ingidi elilodwa?',                                   array['piano','keyboard','upiyano','ipiyano','ikhibhodi','teclado']),
-  (2, 'Yini enezandla kodwa engakwazi ukushaya ihlombe?',                                                        array['clock','watch','reloj','iwashi']),
-  (3, 'Yini eya ngokuba manzi kakhulu lapho yomisa?',                                                            array['towel','toalla','ithawula','ithawuli']),
-  (4, 'Yini enentamo kodwa engenalo ikhanda?',                                                                   array['bottle','botella','ibhodlela']),
-  (5, 'Yini ongayibamba kodwa ungakwazi ukuyiphonsa?',                                                           array['cold','resfriado','gripe','catarro','umkhuhlane','imfiva']),
-  (6, 'Yini okumele iphulwe ngaphambi kokuthi uyisebenzise?',                                                    array['egg','huevo','iqanda']),
-  (7, 'Nginamadolobha kodwa anginazindlu, nginamahlathi kodwa anginazihlahla, nginamanzi kodwa anginazinhlanzi. Ngingubani?', array['map','mapa','ibalazwe','imephu']),
-  (8, 'Yini ehlala ikhuphuka kodwa ingehli neze?',                                                               array['age','edad','iminyaka','ubudala'])
+  (1, 'What has keys but can''t open a single lock?',                                   array['piano','keyboard','upiyano','ipiyano','ikhibhodi','teclado']),
+  (2, 'What has hands but can''t clap?',                                                        array['clock','watch','reloj','iwashi']),
+  (3, 'What gets wetter the more it dries?',                                                            array['towel','toalla','ithawula','ithawuli']),
+  (4, 'What has a neck but no head?',                                                                   array['bottle','botella','ibhodlela']),
+  (5, 'What can you catch but not throw?',                                                           array['cold','resfriado','gripe','catarro','umkhuhlane','imfiva']),
+  (6, 'What has to be broken before you can use it?',                                                    array['egg','huevo','iqanda']),
+  (7, 'I have cities but no houses, forests but no trees, and water but no fish. What am I?', array['map','mapa','ibalazwe','imephu']),
+  (8, 'What goes up but never comes down?',                                                               array['age','edad','iminyaka','ubudala'])
 on conflict (id) do update set question = excluded.question, answers = excluded.answers;
 
 -- "A Piano!" → "piano", "La Toalla" → "toalla", "Él reloj" → "reloj"
@@ -220,7 +219,7 @@ begin
   select * into t from public.registration_tickets
    where token = p_token and claimed_by is null and created_at > now() - interval '1 day'
    for update;
-  if not found then raise exception 'Isikhathi sokubhalisa siphelile. Sicela uvuselele ikhasi bese uqala kabusha.'; end if;
+  if not found then raise exception 'Your registration session expired. Please reload the page and start again.'; end if;
   return t;
 end $$;
 
@@ -253,7 +252,7 @@ returns text language plpgsql volatile security definer set search_path = public
 declare t public.registration_tickets%rowtype; q text;
 begin
   t := public._ticket(p_token);
-  if t.riddle_ok then raise exception 'Imfumbe isivele ixazululiwe.'; end if;
+  if t.riddle_ok then raise exception 'The riddle is already solved.'; end if;
   select id, question into t.riddle_id, q from public.riddles where id <> coalesce(t.riddle_id, 0) order by random() limit 1;
   update public.registration_tickets set riddle_id = t.riddle_id, riddle_attempts = 0 where token = p_token;
   return q;
@@ -294,7 +293,7 @@ declare
   x1 numeric; y1 numeric; x2 numeric; y2 numeric;
 begin
   t := public._ticket(p_token);
-  if not t.riddle_ok then raise exception 'Sicela uxazulule imfumbe kuqala.'; end if;
+  if not t.riddle_ok then raise exception 'Please solve the riddle first.'; end if;
 
   svg := '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="70" viewBox="0 0 200 70"><rect width="200" height="70" fill="#f3ede4"/>';
   for i in 1..35 loop
@@ -367,15 +366,15 @@ declare
   pool    jsonb := '{"fruit":["🍎","🍌","🍇","🍓","🍍","🍉","🍒","🍋","🥝","🍑"],
                      "animal":["🐘","🦒","🐄","🐕","🐈","🦁","🐒","🐑","🐓","🦓"],
                      "transport":["🚗","🚌","🚲","✈️","🚂","🚢","🏍️","🚁","🚕","🛵"]}';
-  prompts jsonb := '{"fruit":"Chofoza zonke izithelo.","animal":"Chofoza zonke izilwane.","transport":"Chofoza zonke izinto zokuhamba."}';
+  prompts jsonb := '{"fruit":"Tap all the fruits.","animal":"Tap all the animals.","transport":"Tap all the vehicles."}';
   c       text;
   k       int;
   items   text[];
   ans     int[];
 begin
   t := public._ticket(p_token);
-  if not t.captcha_ok then raise exception 'Sicela uqedele ukuqinisekisa kuqala.'; end if;
-  if t.emoji_ok then raise exception 'Lolu vivinyo selwenziwe.'; end if;
+  if not t.captcha_ok then raise exception 'Please complete the verification step first.'; end if;
+  if t.emoji_ok then raise exception 'This test is already done.'; end if;
 
   c := cats[1 + floor(random()*3)::int];
   k := 3 + floor(random()*2)::int;
@@ -422,14 +421,14 @@ declare
   res    jsonb;
 begin
   t := public._ticket(p_token);
-  if not t.emoji_ok then raise exception 'Sicela uqedele umdlalo wezithombe kuqala.'; end if;
+  if not t.emoji_ok then raise exception 'Please complete the picture game first.'; end if;
   if p_looking_for is null or p_looking_for not in ('clothing','objects','shoes','paintings','everything') then
-    raise exception 'Sicela ukhethe ukuthi ufunani.';
+    raise exception 'Please choose what you are looking for.';
   end if;
   target := case p_budget when 'under50' then 35 when '50to100' then 75 when '100to250' then 175 when 'over250' then 400 end;
-  if target is null then raise exception 'Sicela ukhethe isabelomali sakho.'; end if;
+  if target is null then raise exception 'Please select your budget.'; end if;
   if p_age is null or p_age not between 13 and 120 then
-    raise exception 'Sicela ufake iminyaka yakho (13–120).';
+    raise exception 'Please enter your age (13–120).';
   end if;
 
   update public.registration_tickets
@@ -464,9 +463,9 @@ begin
   t := public._ticket(p_token);
   if not ((t.looking_for is not null and t.age is not null)
           or exists (select 1 from public.profiles where id = auth.uid() and looking_for is not null)) then
-    raise exception 'Sicela uqedele izinyathelo zangaphambili kuqala.';
+    raise exception 'Please complete the previous steps first.';
   end if;
-  if t.terms_ok then raise exception 'Imigomo Nemibandela isivele yamukelwe.'; end if;
+  if t.terms_ok then raise exception 'The Terms and Conditions are already accepted.'; end if;
 
   a := 10 + floor(random()*40)::int;   -- 10..49
   b := 1 + floor(random()*9)::int;     -- 1..9
@@ -563,17 +562,17 @@ declare
   uid uuid := auth.uid();
   t   public.registration_tickets%rowtype;
 begin
-  if uid is null then raise exception 'Sicela udale i-akhawunti yakho kuqala.'; end if;
-  if length(trim(coalesce(p_name, ''))) not between 2 and 80 then raise exception 'Sicela ufake igama lakho eliphelele.'; end if;
+  if uid is null then raise exception 'Please create your account first.'; end if;
+  if length(trim(coalesce(p_name, ''))) not between 2 and 80 then raise exception 'Please enter your full name.'; end if;
 
   t := public._ticket(p_token);
-  if not t.terms_ok then raise exception 'Kumele wamukele Imigomo Nemibandela ngokuxazulula isibalo.'; end if;
+  if not t.terms_ok then raise exception 'You must accept the Terms and Conditions by solving the sum.'; end if;
 
   if exists (select 1 from public.profiles where id = uid and looking_for is not null) then
     update public.profiles set name = trim(p_name), terms_accepted_at = coalesce(terms_accepted_at, now()) where id = uid;
   else
     if not t.riddle_ok or not t.captcha_ok or not t.emoji_ok or t.looking_for is null or t.age is null then
-      raise exception 'Sicela uqedele izinyathelo zangaphambili kuqala.';
+      raise exception 'Please complete the previous steps first.';
     end if;
     insert into public.profiles (id, name, captcha_ok, looking_for, budget, age, terms_accepted_at)
     values (uid, trim(p_name), true, t.looking_for, t.budget, t.age, now())
@@ -591,7 +590,7 @@ declare r public.profiles%rowtype;
 begin
   select * into r from public.profiles where id = auth.uid();
   if not found or r.looking_for is null or r.terms_accepted_at is null or r.name is null then
-    raise exception 'Sicela uqedele izinyathelo zangaphambili kuqala.';
+    raise exception 'Please complete the previous steps first.';
   end if;
   return r;
 end $$;
@@ -634,7 +633,7 @@ begin
     set count_answer = excluded.count_answer, count_expires = excluded.count_expires, count_attempts = 0;
 
   return jsonb_build_object('svg', svg,
-    'prompt', format('Bala izithombe ezincane ezifana nalesi: %s — zingaki?', target));
+    'prompt', format('Count the little pictures that look like this one: %s — how many are there?', target));
 end $$;
 
 -- STEP 6b: checks the counting captcha and saves the phone number.
@@ -648,7 +647,7 @@ declare
 begin
   r := public._claimed_profile();
   if coalesce(trim(p_phone), '') !~ '^\+?[0-9 ()-]{7,20}$' then
-    raise exception 'Sicela ufake inombolo yocingo evumelekile.';
+    raise exception 'Please enter a valid phone number.';
   end if;
 
   select * into c from public.identity_checks where id = uid for update;
@@ -670,8 +669,8 @@ begin
   return 'ok';
 end $$;
 
--- STEP 7: gives the user a secret random username, e.g. "ingwe-k7m2qx9a"
--- (an animal in isiZulu + 8 random characters). It is the ONLY thing
+-- STEP 7: gives the user a secret random username, e.g. "leopard-k7m2qx9a"
+-- (an animal + 8 random characters). It is the ONLY thing
 -- needed to log in. The browser makes it the account password (Supabase
 -- Auth updateUser). Only its SHA-256 hash is kept here (private table),
 -- so login_email() can find the account; the username itself is never
@@ -685,14 +684,14 @@ create or replace function public.new_login_code()
 returns text language plpgsql volatile security definer set search_path = public as $$
 declare
   r     public.profiles%rowtype;
-  words text[] := array['ingwe','ndlovu','bhubesi','nyathi','mpisi','khozi','fudu','nkawu','mvubu','dube'];
+  words text[] := array['leopard','elephant','lion','buffalo','hyena','eagle','tortoise','monkey','hippo','zebra'];
   abc   text := 'abcdefghjkmnpqrstuvwxyz23456789';
   u     text;
   i     int;
 begin
   r := public._claimed_profile();
-  if r.phone_saved_at is null then raise exception 'Sicela uqedele izinyathelo zangaphambili kuqala.'; end if;
-  if r.completed then raise exception 'Ukubhalisa sekuphelile.'; end if;
+  if r.phone_saved_at is null then raise exception 'Please complete the previous steps first.'; end if;
+  if r.completed then raise exception 'Your registration is already complete.'; end if;
   loop
     u := words[1 + floor(random()*10)::int] || '-';
     for i in 1..8 loop u := u || substr(abc, 1 + floor(random()*length(abc))::int, 1); end loop;
@@ -724,14 +723,14 @@ declare
 begin
   r := public._claimed_profile();
   if r.phone is null or r.login_set_at is null then
-    raise exception 'Sicela uqedele izinyathelo zangaphambili kuqala.';
+    raise exception 'Please complete the previous steps first.';
   end if;
   if length(trim(coalesce(p_story, ''))) not between 150 and 3000 then
-    raise exception 'Indaba kumele ibe nezinhlamvu eziphakathi kuka-150 no-3000.';
+    raise exception 'The story must be between 150 and 3000 characters long.';
   end if;
-  if length(trim(coalesce(p_address, ''))) not between 5 and 150 then raise exception 'Sicela ufake umgwaqo nenombolo.'; end if;
-  if length(trim(coalesce(p_city, ''))) not between 2 and 80 then raise exception 'Sicela ufake idolobha.'; end if;
-  if coalesce(trim(p_zip), '') !~ '^[A-Za-z0-9 -]{3,10}$' then raise exception 'Ikhodi yeposi ayivumelekile.'; end if;
+  if length(trim(coalesce(p_address, ''))) not between 5 and 150 then raise exception 'Please enter your street and number.'; end if;
+  if length(trim(coalesce(p_city, ''))) not between 2 and 80 then raise exception 'Please enter your city.'; end if;
+  if coalesce(trim(p_zip), '') !~ '^[A-Za-z0-9 -]{3,10}$' then raise exception 'Invalid postal code.'; end if;
 
   update public.profiles
      set story = trim(p_story), address = trim(p_address), city = trim(p_city), zip = trim(p_zip), completed = true

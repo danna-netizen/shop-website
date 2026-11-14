@@ -339,16 +339,16 @@
 
 <footer>© 2026 Maison Market · Clothing · Objects · Shoes · Paintings</footer>
 
-<!-- Registration — in isiZulu on purpose (the browser's "Translate page" works on it) -->
-<div class="overlay" id="registerOverlay" lang="zu">
+<!-- Registration -->
+<div class="overlay" id="registerOverlay">
   <div class="modal">
-    <button class="close" data-close aria-label="Vala">&times;</button>
-    <h2 id="authTitle">Dala i-akhawunti yakho</h2>
+    <button class="close" data-close aria-label="Close">&times;</button>
+    <h2 id="authTitle">Create your account</h2>
     <div id="registerBody">
-    <p class="sub" id="authSub">Bhalisa ukuze ubone amanani, imininingwane yemikhiqizo futhi ukwazi ukuthenga.</p>
+    <p class="sub" id="authSub">Register to unlock prices, product details and checkout.</p>
     <div class="auth-tabs">
-      <button type="button" class="auth-tab active" data-auth="register">Dala i-akhawunti</button>
-      <button type="button" class="auth-tab" data-auth="login">Ngena</button>
+      <button type="button" class="auth-tab active" data-auth="register">Create account</button>
+      <button type="button" class="auth-tab" data-auth="login">Log in</button>
     </div>
 
     <!-- Sign-up wizard: 8 steps. Every step is ALSO checked on the
@@ -356,87 +356,87 @@
     <div id="wizard">
       <div class="wz-progress">
         <div class="wz-bar"><span id="wzBar"></span></div>
-        <div class="wz-label" id="wzLabel">Isinyathelo 1 kwezi-8</div>
+        <div class="wz-label" id="wzLabel">Step 1 of 8</div>
       </div>
 
       <!-- 1 · Riddle -->
       <form class="wz-step" data-step="1" id="wz1" novalidate>
-        <p class="sub" style="margin-bottom:12px">Abantu abanelukuluku kuphela abangena lapha. Xazulula le mfumbe ukuze uqale.</p>
-        <div class="riddle"><span>🧩</span><p id="riddleQ">Ilayisha imfumbe…</p></div>
+        <p class="sub" style="margin-bottom:12px">Only curious minds get in. Solve this riddle to start.</p>
+        <div class="riddle"><span>🧩</span><p id="riddleQ">Loading riddle…</p></div>
         <div class="field">
-          <label for="riddle">Impendulo yakho</label>
-          <input id="riddle" name="riddle" type="text" autocomplete="off" placeholder="Bhala impendulo yakho">
-          <div class="error" id="riddleErr">Sicela ubhale impendulo yakho.</div>
+          <label for="riddle">Your answer</label>
+          <input id="riddle" name="riddle" type="text" autocomplete="off" placeholder="Type your answer">
+          <div class="error" id="riddleErr">Please type your answer.</div>
         </div>
-        <button class="btn full" type="submit">Hlola impendulo</button>
-        <button type="button" class="linkbtn" id="riddleNew">Zama enye imfumbe</button>
+        <button class="btn full" type="submit">Check answer</button>
+        <button type="button" class="linkbtn" id="riddleNew">Try a different riddle</button>
       </form>
 
       <!-- 2 · Number captcha -->
       <form class="wz-step" data-step="2" id="wz2" novalidate hidden>
-        <p class="sub" style="margin-bottom:12px">Ake siqinisekise ukuthi ungumuntu. Bhala izinombolo ezi-5 ozibona esithombeni.</p>
+        <p class="sub" style="margin-bottom:12px">Let's make sure you're human. Type the 5 numbers you see in the image.</p>
         <div class="captcha-box">
-          <img id="captchaImg" width="200" height="70" alt="Isithombe sokuphepha esinezinombolo ezi-5">
-          <button type="button" class="icon-btn" id="captchaRefresh" title="Thola isithombe esisha" aria-label="Thola isithombe esisha">&#8635;</button>
+          <img id="captchaImg" width="200" height="70" alt="Security image with 5 numbers">
+          <button type="button" class="icon-btn" id="captchaRefresh" title="Get a new image" aria-label="Get a new image">&#8635;</button>
         </div>
         <div class="field">
-          <label for="captcha">Izinombolo ezisesithombeni</label>
-          <input id="captcha" name="captcha" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="isib. 12345">
-          <div class="error" id="captchaErr">Sicela ubhale izinombolo ezi-5.</div>
+          <label for="captcha">Numbers in the image</label>
+          <input id="captcha" name="captcha" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="e.g. 12345">
+          <div class="error" id="captchaErr">Please type the 5 numbers.</div>
         </div>
-        <button class="btn full" type="submit">Qinisekisa</button>
+        <button class="btn full" type="submit">Verify</button>
       </form>
 
       <!-- 3 · Emoji picture game -->
       <form class="wz-step" data-step="3" id="wz3" novalidate hidden>
-        <p class="sub" style="margin-bottom:12px">Olunye uvivinyo ngaphambi kokuqala: chofoza zonke izithombe ezihambisana nomyalo.</p>
-        <div class="riddle"><span>🖼️</span><p id="emojiPrompt">Ilayisha…</p></div>
+        <p class="sub" style="margin-bottom:12px">One more test before you start: tap every picture that matches the instruction.</p>
+        <div class="riddle"><span>🖼️</span><p id="emojiPrompt">Loading…</p></div>
         <div class="field">
           <input type="hidden" name="emoji">
           <div class="emoji-grid" id="emojiGrid"></div>
-          <div class="error" id="emojiErr">Khetha okungenani isithombe esisodwa.</div>
+          <div class="error" id="emojiErr">Pick at least one picture.</div>
         </div>
-        <button class="btn full" type="submit">Hlola</button>
-        <button type="button" class="linkbtn" id="emojiNew">Nginike ezinye izithombe</button>
+        <button class="btn full" type="submit">Check</button>
+        <button type="button" class="linkbtn" id="emojiNew">Give me other pictures</button>
       </form>
 
       <!-- 4 · Interests, budget, age -->
       <form class="wz-step" data-step="4" id="wz4" novalidate hidden>
-        <p class="sub" style="margin-bottom:12px">Sitshele kancane ngawe ukuze sikuncomele izinto ozozithanda.</p>
+        <p class="sub" style="margin-bottom:12px">Tell us a bit about you so we can recommend pieces you'll love.</p>
         <div class="field">
-          <label>Ufunani?</label>
+          <label>What are you looking for?</label>
           <div class="choices">
-            <label class="choice"><input type="radio" name="looking" value="clothing"><span>👕 Izingubo</span></label>
-            <label class="choice"><input type="radio" name="looking" value="objects"><span>🕯️ Izinto zasekhaya</span></label>
-            <label class="choice"><input type="radio" name="looking" value="shoes"><span>👞 Izicathulo</span></label>
-            <label class="choice"><input type="radio" name="looking" value="paintings"><span>🎨 Imidwebo</span></label>
-            <label class="choice wide"><input type="radio" name="looking" value="everything"><span>✨ Okuncane kwakho konke</span></label>
+            <label class="choice"><input type="radio" name="looking" value="clothing"><span>👕 Clothing</span></label>
+            <label class="choice"><input type="radio" name="looking" value="objects"><span>🕯️ Home objects</span></label>
+            <label class="choice"><input type="radio" name="looking" value="shoes"><span>👞 Shoes</span></label>
+            <label class="choice"><input type="radio" name="looking" value="paintings"><span>🎨 Paintings</span></label>
+            <label class="choice wide"><input type="radio" name="looking" value="everything"><span>✨ A bit of everything</span></label>
           </div>
-          <div class="error">Sicela ukhethe okukodwa.</div>
+          <div class="error">Please choose one option.</div>
         </div>
         <div class="field">
-          <label for="budget">Isabelomali esilinganiselwe</label>
+          <label for="budget">Approximate budget</label>
           <select id="budget" name="budget">
-            <option value="">Khetha isabelomali sakho</option>
-            <option value="under50">Ngaphansi kuka-$50</option>
+            <option value="">Select your budget</option>
+            <option value="under50">Under $50</option>
             <option value="50to100">$50 – $100</option>
             <option value="100to250">$100 – $250</option>
-            <option value="over250">Ngaphezu kuka-$250</option>
+            <option value="over250">More than $250</option>
           </select>
-          <div class="error">Sicela ukhethe isabelomali sakho.</div>
+          <div class="error">Please select your budget.</div>
         </div>
         <div class="field">
-          <label for="age">Uneminyaka emingaki?</label>
-          <input id="age" name="age" type="number" inputmode="numeric" min="13" max="120" placeholder="isib. 27">
-          <small class="hint">Siyisebenzisela ukukuncomela izinto ezihambisana nezintshisekelo zakho.</small>
-          <div class="error">Sicela ufake iminyaka yakho (13–120).</div>
+          <label for="age">How old are you?</label>
+          <input id="age" name="age" type="number" inputmode="numeric" min="13" max="120" placeholder="e.g. 27">
+          <small class="hint">We use it to recommend things that match your interests.</small>
+          <div class="error">Please enter your age (13–120).</div>
         </div>
-        <button class="btn full" type="submit" id="surveyBtn">Bona izincomo zami</button>
+        <button class="btn full" type="submit" id="surveyBtn">See my recommendations</button>
         <div id="recsBox" hidden>
-          <h3>Izincomo zakho</h3>
+          <h3>Recommended for you</h3>
           <div class="recs" id="recs"></div>
-          <p class="sub" style="font-size:.82rem;margin-bottom:8px">Amanani avuleka uma usuqedile ukubhalisa.</p>
-          <button class="btn full" type="button" id="recsNext">Qhubeka</button>
+          <p class="sub" style="font-size:.82rem;margin-bottom:8px">Prices unlock when you finish signing up.</p>
+          <button class="btn full" type="button" id="recsNext">Continue</button>
         </div>
       </form>
 
@@ -445,126 +445,126 @@
         <div class="terms-box">
           <span style="font-size:1.8rem">📄</span>
           <div>
-            <a href="terminos.pdf" target="_blank" rel="noopener" id="termsLink">Funda Imigomo Nemibandela (PDF)</a>
-            <small id="termsHint">Vula idokhumenti, bese uxazulula isibalo ukuze uyamukele.</small>
+            <a href="terminos.pdf" target="_blank" rel="noopener" id="termsLink">Read the Terms and Conditions (PDF)</a>
+            <small id="termsHint">Open the document, then solve the sum to accept it.</small>
           </div>
         </div>
         <!-- Solving this sum = accepting the Terms (checked on the server). -->
         <div id="termsCaptcha" hidden>
           <div class="captcha-box">
-            <img id="termsImg" width="200" height="70" alt="Isithombe sokuphepha esinesibalo sokuhlanganisa">
-            <button type="button" class="icon-btn" id="termsRefresh" title="Thola isibalo esisha" aria-label="Thola isibalo esisha">&#8635;</button>
+            <img id="termsImg" width="200" height="70" alt="Security image with an addition">
+            <button type="button" class="icon-btn" id="termsRefresh" title="Get a new sum" aria-label="Get a new sum">&#8635;</button>
           </div>
         </div>
         <div class="field" id="termsField">
-          <label for="terms">Impendulo yesibalo</label>
-          <input id="terms" name="terms" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="isib. 42" disabled>
-          <small class="hint">Ngokuxazulula lesi sibalo, uyavuma ukuthi uyifundile futhi uyayamukela Imigomo Nemibandela.</small>
-          <div class="error" id="termsErr">Vula Imigomo Nemibandela bese ubhala impendulo yesibalo.</div>
+          <label for="terms">Answer to the sum</label>
+          <input id="terms" name="terms" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="e.g. 42" disabled>
+          <small class="hint">By solving this sum you confirm that you have read and accept the Terms and Conditions.</small>
+          <div class="error" id="termsErr">Open the Terms and Conditions, then type the answer to the sum.</div>
         </div>
-        <p class="hint" id="termsDone" hidden style="margin-bottom:14px">✅ Imigomo Nemibandela yamukelwe.</p>
+        <p class="hint" id="termsDone" hidden style="margin-bottom:14px">✅ Terms and Conditions accepted.</p>
         <div class="field">
-          <label for="name">Igama eliphelele</label>
-          <input id="name" name="name" type="text" placeholder="isib. Thandi Dlamini" autocomplete="name">
-          <div class="error">Sicela ufake igama lakho eliphelele.</div>
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="e.g. Jane Smith" autocomplete="name">
+          <div class="error">Please enter your full name.</div>
         </div>
         <!-- Hidden when the visitor is already signed in (account exists). -->
         <div id="acctFields">
           <div class="field">
-            <label for="regEmail">I-imeyili</label>
-            <input id="regEmail" name="regEmail" type="email" placeholder="wena@example.com" autocomplete="email">
-            <div class="error">Sicela ufake i-imeyili evumelekile.</div>
+            <label for="regEmail">Email</label>
+            <input id="regEmail" name="regEmail" type="email" placeholder="you@example.com" autocomplete="email">
+            <div class="error">Please enter a valid email.</div>
           </div>
         </div>
-        <button class="btn full" type="submit" id="acctBtn">Dala i-akhawunti yami</button>
+        <button class="btn full" type="submit" id="acctBtn">Create my account</button>
       </form>
 
       <!-- 6 · Counting captcha + phone -->
       <form class="wz-step" data-step="6" id="wz6" novalidate hidden>
-        <p class="sub" style="margin-bottom:12px">Uvivinyo lwesibili: bala izithombe ezincane. Bese ufaka inombolo yakho yocingo.</p>
-        <div class="riddle"><span>🔢</span><p id="countPrompt">Ilayisha…</p></div>
+        <p class="sub" style="margin-bottom:12px">Second test: count the little pictures. Then enter your phone number.</p>
+        <div class="riddle"><span>🔢</span><p id="countPrompt">Loading…</p></div>
         <div class="captcha-box count-box">
-          <img id="countImg" width="300" height="150" alt="Isithombe esinezilwane ezincane">
-          <button type="button" class="icon-btn" id="countRefresh" title="Thola isithombe esisha" aria-label="Thola isithombe esisha">&#8635;</button>
+          <img id="countImg" width="300" height="150" alt="Image with small animals">
+          <button type="button" class="icon-btn" id="countRefresh" title="Get a new image" aria-label="Get a new image">&#8635;</button>
         </div>
         <div class="field">
-          <label for="count">Impendulo (inombolo)</label>
-          <input id="count" name="count" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="isib. 4">
-          <div class="error" id="countErr">Sicela ubhale inombolo.</div>
+          <label for="count">Answer (a number)</label>
+          <input id="count" name="count" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="e.g. 4">
+          <div class="error" id="countErr">Please type a number.</div>
         </div>
         <div class="field">
-          <label for="phone">Inombolo yocingo</label>
-          <input id="phone" name="phone" type="tel" placeholder="isib. +52 55 1234 5678" autocomplete="tel">
-          <div class="error">Sicela ufake inombolo yocingo evumelekile.</div>
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="e.g. +52 55 1234 5678" autocomplete="tel">
+          <div class="error">Please enter a valid phone number.</div>
         </div>
-        <button class="btn full" type="submit">Qinisekisa uqhubeke</button>
+        <button class="btn full" type="submit">Verify and continue</button>
       </form>
 
       <!-- 7 · Random username (given by the server). It is the login secret:
            the user logs in with email + this username, no password. -->
       <form class="wz-step" data-step="7" id="wz7" novalidate hidden>
-        <p class="sub" style="margin-bottom:12px">Sikwenzele igama lomsebenzisi eliyimfihlo elingahleliwe. Likhonjiswa <b>kulesi sikrini kuphela</b> — alithunyelwa ndawo.</p>
-        <div class="riddle"><span>🔑</span><p>Igama lakho lomsebenzisi eliyimfihlo: <b id="username">Ilayisha…</b></p></div>
-        <p class="note">Sicela ulilondoloze manje (libhale phansi noma ulikopishe). Uzongena esikhathini esizayo <b>ngaleli gama lomsebenzisi eliyimfihlo kuphela</b> — ngaphandle kwalo ngeke ukwazi ukungena. Ungalitsheli muntu.</p>
-        <button class="btn full" type="submit" id="codeBtn">Qhubeka</button>
+        <p class="sub" style="margin-bottom:12px">We created a secret random username for you. It is shown <b>only on this screen</b> — it is not sent anywhere.</p>
+        <div class="riddle"><span>🔑</span><p>Your secret username: <b id="username">Loading…</b></p></div>
+        <p class="note">Please save it now (write it down or copy it). Next time you will log in <b>with this secret username only</b> — without it you cannot log in. Don't share it with anyone.</p>
+        <button class="btn full" type="submit" id="codeBtn">Continue</button>
       </form>
 
       <!-- 8 · Short story + shipping address (separate section) -->
       <form class="wz-step" data-step="8" id="wz8" novalidate hidden>
-        <h3 style="margin-top:0">📖 Indaba emfushane</h3>
-        <p class="sub" style="margin-bottom:12px">Bhala indaba emfushane ngomlumbi. Ingaba ehlekisayo, eyesabekayo noma eyothando — kuya ngawe.</p>
+        <h3 style="margin-top:0">📖 A short story</h3>
+        <p class="sub" style="margin-bottom:12px">Write a short story about a magician. Funny, scary or romantic — it's up to you.</p>
         <div class="field">
-          <label for="story">Indaba yakho</label>
-          <textarea id="story" name="story" rows="6" maxlength="3000" placeholder="Kwesukela kwakukhona umlumbi…"></textarea>
+          <label for="story">Your story</label>
+          <textarea id="story" name="story" rows="6" maxlength="3000" placeholder="Once upon a time there was a magician…"></textarea>
           <small class="counter" id="storyCount">0 / 150</small>
-          <div class="error">Indaba kumele ibe nezinhlamvu okungenani eziyi-150.</div>
+          <div class="error">The story must be at least 150 characters long.</div>
         </div>
 
         <div class="wz-section">
-          <h3>🏠 Ikheli lokuthumela</h3>
-          <p class="note">Leli kheli lisetshenziselwa kuphela ukugcwalisa kusengaphambili ifomu lokuthumela lapho uthenga. Uzolibona futhi ulishintshe ngaphambi kokukhokha. Uma uthanda, ungafaka ikheli lesikhashana.</p>
+          <h3>🏠 Shipping address</h3>
+          <p class="note">This address is only used to pre-fill the shipping form when you buy something — you'll see it and can change it before paying. If you prefer, you can enter a temporary address.</p>
           <div class="field">
-            <label for="street">Umgwaqo nenombolo yendlu</label>
-            <input id="street" name="street" type="text" autocomplete="street-address" placeholder="isib. 123 Main St, Apt 4">
-            <div class="error">Sicela ufake umgwaqo nenombolo.</div>
+            <label for="street">Street and house number</label>
+            <input id="street" name="street" type="text" autocomplete="street-address" placeholder="e.g. 123 Main St, Apt 4">
+            <div class="error">Please enter your street and number.</div>
           </div>
           <div class="row">
             <div class="field">
-              <label for="city">Idolobha</label>
+              <label for="city">City</label>
               <input id="city" name="city" type="text" autocomplete="address-level2">
-              <div class="error">Sicela ufake idolobha.</div>
+              <div class="error">Please enter your city.</div>
             </div>
             <div class="field">
-              <label for="zip">Ikhodi yeposi</label>
+              <label for="zip">Postal code</label>
               <input id="zip" name="zip" type="text" autocomplete="postal-code">
-              <div class="error">Ikhodi yeposi ayivumelekile.</div>
+              <div class="error">Invalid postal code.</div>
             </div>
           </div>
         </div>
-        <button class="btn full" type="submit">Qeda ukubhalisa</button>
+        <button class="btn full" type="submit">Finish registration</button>
       </form>
 
       <!-- Done: tells the user how to log in from now on -->
       <div id="wzDone" hidden>
-        <div class="riddle"><span>🎉</span><p>Ukubhalisa kwakho kuphelile!</p></div>
-        <p class="sub" style="margin-bottom:12px">Esikhathini esizayo uzongena <b>ngegama lakho lomsebenzisi eliyimfihlo kuphela</b>:</p>
+        <div class="riddle"><span>🎉</span><p>Your registration is complete!</p></div>
+        <p class="sub" style="margin-bottom:12px">From now on you will log in <b>with your secret username only</b>:</p>
         <div class="riddle"><span>🔑</span><p><b id="doneUser"></b></p></div>
-        <p class="note">Leli gama likhonjiswa kulesi sikrini kuphela futhi alithunyelwa ndawo. Sicela ulilondoloze endaweni ephephile futhi ungalitsheli muntu — ngaphandle kwalo ngeke ukwazi ukungena.</p>
-        <button class="btn full" type="button" id="doneBtn">Qala ukuthenga</button>
+        <p class="note">This username is shown only on this screen and is not sent anywhere. Please keep it somewhere safe and don't share it with anyone — without it you cannot log in.</p>
+        <button class="btn full" type="button" id="doneBtn">Start shopping</button>
       </div>
 
-      <button type="button" class="linkbtn" id="wzLogout" hidden>Sebenzisa enye i-akhawunti</button>
+      <button type="button" class="linkbtn" id="wzLogout" hidden>Use a different account</button>
     </div>
 
     <form id="loginForm" novalidate hidden>
       <!-- Log in with ONLY the secret random username from step 7. -->
       <div class="field">
-        <label for="logUser">Igama lomsebenzisi eliyimfihlo</label>
-        <input id="logUser" name="logUser" type="password" placeholder="isib. ingwe-k7m2qx9a" autocomplete="current-password" autocapitalize="none" spellcheck="false">
-        <small class="hint">Igama lomsebenzisi eliyimfihlo esikunike lona lapho ubhalisa.</small>
-        <div class="error">Sicela ufake igama lakho lomsebenzisi eliyimfihlo.</div>
+        <label for="logUser">Secret username</label>
+        <input id="logUser" name="logUser" type="password" placeholder="e.g. leopard-k7m2qx9a" autocomplete="current-password" autocapitalize="none" spellcheck="false">
+        <small class="hint">The secret username we gave you when you signed up.</small>
+        <div class="error">Please enter your secret username.</div>
       </div>
-      <button class="btn full" type="submit">Ngena</button>
+      <button class="btn full" type="submit">Log in</button>
     </form>
     </div>
   </div>
@@ -1163,7 +1163,7 @@ document.addEventListener("click", e => {
 $("search").addEventListener("input", renderGrid);
 $("sort").addEventListener("change", renderGrid);
 
-// ---------- Auth (Supabase) + 8-step sign-up wizard (in isiZulu) ----------
+// ---------- Auth (Supabase) + 8-step sign-up wizard ----------
 // The wizard below is only the UI. Every step is validated again on the
 // server by a Postgres function (db/schema.sql) that refuses to run unless
 // the previous step is done. Steps 1–4 happen before the account exists and
@@ -1171,8 +1171,8 @@ $("sort").addEventListener("change", renderGrid);
 // its random token. Steps 5–8 are stored on the user's profile. Products /
 // prices / orders stay locked by RLS until the server marks the profile as
 // completed, so editing this code in devtools cannot unlock the shop.
-const STEP_NAMES = ["Imfumbe", "Ukuqinisekisa", "Umdlalo wezithombe", "Okuthandayo",
-                    "I-akhawunti yakho", "Uvivinyo lwesibili", "Igama lomsebenzisi eliyimfihlo", "Indaba nekheli"];
+const STEP_NAMES = ["Riddle", "Verification", "Picture game", "Your interests",
+                    "Your account", "Second test", "Secret username", "Story & address"];
 const STEPS = STEP_NAMES.length;
 const STORY_MIN = 150;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -1211,19 +1211,19 @@ function showStep(n) {
   document.querySelectorAll(".wz-step").forEach(f => { f.hidden = +f.dataset.step !== n; });
   $("wzDone").hidden = true;
   $("wzBar").style.width = (n / STEPS * 100) + "%";
-  $("wzLabel").textContent = `Isinyathelo ${n} kwezi-${STEPS} · ${STEP_NAMES[n - 1]}`;
+  $("wzLabel").textContent = `Step ${n} of ${STEPS} · ${STEP_NAMES[n - 1]}`;
   $("wzLogout").hidden = !authUserId;
   document.querySelector(".auth-tabs").hidden = !!authUserId;
-  $("authTitle").textContent = authUserId ? "Qedela ukubhalisa kwakho" : "Dala i-akhawunti yakho";
+  $("authTitle").textContent = authUserId ? "Finish your registration" : "Create your account";
   $("authSub").textContent = authUserId
-    ? "Kusele izinyathelo ezimbalwa ukuze uvule amanani, imininingwane yemikhiqizo nokuthenga."
-    : "Bhalisa ukuze ubone amanani, imininingwane yemikhiqizo futhi ukwazi ukuthenga.";
-  if (n === 1) $("riddleQ").textContent = ticket?.question || "Ilayisha imfumbe…";
+    ? "A few more steps to unlock prices, product details and checkout."
+    : "Register to unlock prices, product details and checkout.";
+  if (n === 1) $("riddleQ").textContent = ticket?.question || "Loading riddle…";
   if (n === 2) loadCaptcha();
   if (n === 3) loadEmojiGrid();
   if (n === 5) {
     $("acctFields").hidden = !!authUserId;          // signed-in users already have an email
-    $("acctBtn").textContent = authUserId ? "Londoloza uqhubeke" : "Dala i-akhawunti yami";
+    $("acctBtn").textContent = authUserId ? "Save and continue" : "Create my account";
     const f = $("wz5");
     if (!f.name.value && wzProfile?.name && wzProfile.name !== "Member") f.name.value = wzProfile.name;
     renderTerms();
@@ -1244,8 +1244,8 @@ function setAuthMode(mode) {
   if (reg) showWizard();
   else {
     document.querySelector(".auth-tabs").hidden = false;
-    $("authTitle").textContent = "Wamukelekile futhi";
-    $("authSub").textContent = "Ngena ukuze ubone amanani nama-oda akho.";
+    $("authTitle").textContent = "Welcome back";
+    $("authSub").textContent = "Log in to see prices and your orders.";
   }
 }
 function openAuth(mode) { setAuthMode(mode || "register"); open("registerOverlay"); }
@@ -1274,7 +1274,7 @@ async function rpc(fn, args) {
   if (error) {
     toast(error.message);
     // Expired / unknown ticket → start over with a fresh one.
-    if (/Isikhathi sokubhalisa siphelile/i.test(error.message)) { ticket = null; save(TICKET_KEY, null); showWizard(); }
+    if (/registration session expired/i.test(error.message)) { ticket = null; save(TICKET_KEY, null); showWizard(); }
     throw error;
   }
   return data;
@@ -1316,7 +1316,7 @@ async function afterAuth(finished) {
   renderHeader(); renderGrid();
   if (finished) return;              // the rest runs when the note is closed
   window.scrollTo({ top: 0, behavior: "smooth" });
-  toast(`Siyakwamukela, ${user.name.split(" ")[0]}! Amanani manje avuliwe.`);
+  toast(`Welcome, ${user.name.split(" ")[0]}! Prices are now unlocked.`);
   if (pendingAction) { const a = pendingAction; pendingAction = null; a(); }
 }
 // Final screen: from now on the user logs in with the random username
@@ -1327,11 +1327,11 @@ function showDone() {
   $("doneUser").textContent = storedCode()?.code || "";
   save(CODE_KEY, null);              // shown once here, then forgotten by the browser
   $("wzBar").style.width = "100%";
-  $("wzLabel").textContent = "Kuphelile ✓";
+  $("wzLabel").textContent = "Done ✓";
   $("wzLogout").hidden = true;
   document.querySelector(".auth-tabs").hidden = true;
-  $("authTitle").textContent = `Siyakwamukela, ${user.name.split(" ")[0]}!`;
-  $("authSub").textContent = "Amanani, imininingwane yemikhiqizo nokuthenga manje sekuvuliwe.";
+  $("authTitle").textContent = `Welcome, ${user.name.split(" ")[0]}!`;
+  $("authSub").textContent = "Prices, product details and checkout are now unlocked.";
   $("doneBtn").focus();
 }
 $("doneBtn").addEventListener("click", () => {
@@ -1370,19 +1370,19 @@ $("wz1").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target;
   const answer = f.riddle.value.trim();
-  $("riddleErr").textContent = "Sicela ubhale impendulo yakho.";
+  $("riddleErr").textContent = "Please type your answer.";
   if (!validate(f, { riddle: answer.length > 0 })) return;
-  await withBusy(f.querySelector("[type=submit]"), "Iyahlola…", async () => {
+  await withBusy(f.querySelector("[type=submit]"), "Checking…", async () => {
     const res = await rpc("answer_riddle", { p_token: ticket.token, p_answer: answer });
     if (res.status === "ok") { ticket.riddle_ok = true; f.reset(); showStep(2); return; }
     if (res.status === "new") {
       ticket.question = res.question;
       $("riddleQ").textContent = res.question;
       f.reset();
-      toast("Imizamo miningi kakhulu — nansi enye imfumbe.");
+      toast("Too many tries — here's a different riddle.");
       return;
     }
-    markInvalid(f, "riddle", "Akunjalo. Cabanga futhi!");
+    markInvalid(f, "riddle", "Not quite. Think again!");
     f.riddle.select();
   });
 });
@@ -1402,17 +1402,17 @@ $("wz2").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target;
   const answer = f.captcha.value.trim();
-  $("captchaErr").textContent = "Sicela ubhale izinombolo ezi-5.";
+  $("captchaErr").textContent = "Please type the 5 numbers.";
   if (!validate(f, { captcha: /^\d{5}$/.test(answer) })) return;
-  await withBusy(f.querySelector("[type=submit]"), "Iyahlola…", async () => {
+  await withBusy(f.querySelector("[type=submit]"), "Checking…", async () => {
     const res = await rpc("verify_captcha", { p_token: ticket.token, p_answer: answer });
     if (res === "ok") { ticket.captcha_ok = true; showStep(3); return; }
     if (res === "expired") {
-      toast("Leso sithombe siphelelwe yisikhathi. Nasi esisha.");
+      toast("That image expired. Here is a new one.");
       await loadCaptcha();
       return;
     }
-    markInvalid(f, "captcha", "Lezo zinombolo azifani. Zama futhi.");
+    markInvalid(f, "captcha", "Those numbers don't match. Try again.");
     f.captcha.select();
   });
 });
@@ -1421,7 +1421,7 @@ $("wz2").addEventListener("submit", async e => {
 async function loadEmojiGrid() {
   emojiPicks = new Set();
   $("emojiGrid").innerHTML = "";
-  $("emojiPrompt").textContent = "Ilayisha…";
+  $("emojiPrompt").textContent = "Loading…";
   try {
     const g = await rpc("new_emoji_grid", { p_token: ticket.token });
     $("emojiPrompt").textContent = g.prompt;
@@ -1442,14 +1442,14 @@ $("emojiNew").addEventListener("click", loadEmojiGrid);
 $("wz3").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target;
-  $("emojiErr").textContent = "Khetha okungenani isithombe esisodwa.";
+  $("emojiErr").textContent = "Pick at least one picture.";
   if (!validate(f, { emoji: emojiPicks.size > 0 })) return;
-  await withBusy(f.querySelector("[type=submit]"), "Iyahlola…", async () => {
+  await withBusy(f.querySelector("[type=submit]"), "Checking…", async () => {
     const res = await rpc("verify_emoji_grid", { p_token: ticket.token, p_picks: [...emojiPicks] });
     if (res === "ok") { ticket.emoji_ok = true; showStep(4); return; }
     toast(res === "expired"
-      ? "Lezi zithombe ziphelelwe yisikhathi. Nazi ezintsha."
-      : "Akulungile. Zama futhi ngezithombe ezintsha.");
+      ? "Those pictures expired. Here are new ones."
+      : "Not right. Try again with new pictures.");
     await loadEmojiGrid();
   });
 });
@@ -1463,12 +1463,12 @@ $("wz4").addEventListener("submit", async e => {
   const age = Number(f.age.value);
   if (!validate(f, { looking: !!looking, budget: !!f.budget.value,
                      age: Number.isInteger(age) && age >= 13 && age <= 120 })) return;
-  await withBusy($("surveyBtn"), "Ifuna izinto zakho…", async () => {
+  await withBusy($("surveyBtn"), "Finding pieces for you…", async () => {
     const recs = await rpc("save_survey", { p_token: ticket.token, p_looking_for: looking, p_budget: f.budget.value, p_age: age });
     ticket.survey_done = true;
     $("recs").innerHTML = (recs || []).length
       ? recs.map(r => `<div class="rec"><div class="ic" style="background:${r.bg}">${r.icon}</div><b>${esc(r.name)}</b></div>`).join("")
-      : `<p class="sub" style="grid-column:1/-1">Sizokukhombisa izinto ezinhle uma usungenile.</p>`;
+      : `<p class="sub" style="grid-column:1/-1">We'll show you great picks as soon as you're in.</p>`;
     $("surveyBtn").hidden = true;
     $("recsBox").hidden = false;
     $("recsNext").focus();
@@ -1520,11 +1520,11 @@ async function acceptTerms(f) {
   const res = await rpc("verify_terms_captcha", { p_token: ticket.token, p_answer: f.terms.value.trim() });
   if (res === "ok") { ticket.terms_ok = true; renderTerms(); return true; }
   if (res === "expired") {
-    toast("Leso sibalo siphelelwe yisikhathi. Nasi esisha.");
+    toast("That sum expired. Here is a new one.");
     await loadTermsCaptcha();
     return false;
   }
-  markInvalid(f, "terms", "Akulungile. Zama futhi.");
+  markInvalid(f, "terms", "Not right. Try again.");
   f.terms.select();
   return false;
 }
@@ -1536,7 +1536,7 @@ async function createAccount(name, email) {
   if (error) {
     if (/registered|exists/i.test(error.message)) {
       save(PENDING_KEY, { name });
-      toast("Le imeyili isivele ine-akhawunti. Ngena ngegama lakho lomsebenzisi eliyimfihlo.");
+      toast("This email already has an account. Log in with your secret username.");
       setAuthMode("login");
     } else toast(error.message);
     return false;
@@ -1547,7 +1547,7 @@ async function createAccount(name, email) {
     session = r.data?.session;
   }
   if (!session) {
-    toast("Asikwazanga ukudala i-akhawunti yakho manje. Sicela uzame futhi.");
+    toast("We couldn't create your account right now. Please try again.");
     return false;
   }
   authUserId = session.user.id; wzProfile = {};
@@ -1562,12 +1562,12 @@ $("wz5").addEventListener("submit", async e => {
   if (!authUserId) checks.regEmail = EMAIL_RE.test(email);
   if (!ticket?.terms_ok) {
     $("termsErr").textContent = f.terms.disabled
-      ? "Vula Imigomo Nemibandela kuqala, bese uxazulula isibalo."
-      : "Sicela ubhale impendulo yesibalo.";
+      ? "Open the Terms and Conditions first, then solve the sum."
+      : "Please type the answer to the sum.";
     checks.terms = !f.terms.disabled && /^\d{1,3}$/.test(f.terms.value.trim());
   }
   if (!validate(f, checks)) return;
-  await withBusy($("acctBtn"), authUserId ? "Iyalondoloza…" : "Idala i-akhawunti…", async () => {
+  await withBusy($("acctBtn"), authUserId ? "Saving…" : "Creating account…", async () => {
     if (!(await acceptTerms(f))) return;
     if (!authUserId) {
       if (!sb) { toast("Backend not configured yet — add your Supabase keys in config.js."); return; }
@@ -1582,7 +1582,7 @@ async function loadCount() {
   const f = $("wz6"), img = $("countImg");
   img.removeAttribute("src");
   f.count.value = "";
-  $("countPrompt").textContent = "Ilayisha…";
+  $("countPrompt").textContent = "Loading…";
   if (!f.phone.value && wzProfile?.phone) f.phone.value = wzProfile.phone;
   try {
     const c = await rpc("new_count_captcha", {});
@@ -1595,9 +1595,9 @@ $("wz6").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target;
   const answer = f.count.value.trim(), phone = f.phone.value.trim();
-  $("countErr").textContent = "Sicela ubhale inombolo.";
+  $("countErr").textContent = "Please type a number.";
   if (!validate(f, { count: /^\d{1,2}$/.test(answer), phone: PHONE_RE.test(phone) })) return;
-  await withBusy(f.querySelector("[type=submit]"), "Iyahlola…", async () => {
+  await withBusy(f.querySelector("[type=submit]"), "Checking…", async () => {
     const res = await rpc("save_phone", { p_answer: answer, p_phone: phone });
     if (res === "ok") {
       wzProfile = { ...wzProfile, phone, phone_saved_at: new Date().toISOString(), identity_ok_at: null };
@@ -1605,11 +1605,11 @@ $("wz6").addEventListener("submit", async e => {
       return;
     }
     if (res === "expired") {
-      toast("Leso sithombe siphelelwe yisikhathi. Nasi esisha.");
+      toast("That image expired. Here is a new one.");
       await loadCount();
       return;
     }
-    markInvalid(f, "count", "Akulungile. Bala futhi.");
+    markInvalid(f, "count", "Not right. Count again.");
     f.count.select();
   });
 });
@@ -1618,7 +1618,7 @@ $("wz6").addEventListener("submit", async e => {
 // password (Supabase Auth), so the user logs in with email + username and
 // never types a password. Kept in this browser only until the final screen.
 async function prepareLoginCode() {
-  $("username").textContent = "Ilayisha…";
+  $("username").textContent = "Loading…";
   try {
     let c = storedCode();
     if (!c) {
@@ -1630,7 +1630,7 @@ async function prepareLoginCode() {
       // "same_password" = it was already saved on a previous try.
       if (error && error.code !== "same_password") {
         $("username").textContent = "—";
-        toast("Asikwazanga ukulondoloza igama lakho lomsebenzisi. Cindezela u-Qhubeka ukuze uzame futhi.");
+        toast("We couldn't save your username. Press Continue to try again.");
         return;
       }
       c.set = true;
@@ -1643,7 +1643,7 @@ async function prepareLoginCode() {
 $("wz7").addEventListener("submit", async e => {
   e.preventDefault();
   if (storedCode()?.set) { showStep(8); return; }
-  await withBusy($("codeBtn"), "Ilayisha…", prepareLoginCode);
+  await withBusy($("codeBtn"), "Loading…", prepareLoginCode);
 });
 
 // Step 8 — short story about a magician + shipping address
@@ -1658,7 +1658,7 @@ $("wz8").addEventListener("submit", async e => {
   const story = f.story.value.trim(), street = f.street.value.trim(), city = f.city.value.trim(), zip = f.zip.value.trim();
   if (!validate(f, { story: story.length >= STORY_MIN, street: street.length >= 5, city: city.length >= 2,
                      zip: /^[A-Za-z0-9 -]{3,10}$/.test(zip) })) return;
-  await withBusy(f.querySelector("[type=submit]"), "Iyaqeda…", async () => {
+  await withBusy(f.querySelector("[type=submit]"), "Finishing…", async () => {
     await rpc("complete_registration", { p_story: story, p_address: street, p_city: city, p_zip: zip });
     await afterAuth(true);
   });
@@ -1670,18 +1670,18 @@ $("loginForm").addEventListener("submit", async e => {
   const f = e.target;
   const code = f.logUser.value.trim().toLowerCase();
   if (!validate(f, { logUser: code.length >= 3 })) return;
-  await withBusy(f.querySelector("[type=submit]"), "Iyangena…", async () => {
+  await withBusy(f.querySelector("[type=submit]"), "Logging in…", async () => {
     // Only the secret username: the server finds the account for it, and
     // it is also the account password in Supabase Auth.
     const { data: email, error: lookupError } = await sb.rpc("login_email", { p_code: code });
     const { data, error } = !lookupError && email
       ? await sb.auth.signInWithPassword({ email, password: code })
       : { data: null, error: true };
-    if (error) { toast("Igama lomsebenzisi eliyimfihlo alilungile."); return; }
+    if (error) { toast("That secret username is not right."); return; }
     authUserId = data.user.id;
     f.reset();
     await afterAuth();
-    if (!user) toast("Qedela ukubhalisa kwakho ukuze uvule amanani.");
+    if (!user) toast("Finish your registration to unlock prices.");
   });
 });
 
