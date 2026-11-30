@@ -1,10 +1,8 @@
 # Maison Market
 
-A demo store (clothing, objects, shoes, paintings) with a real backend on
+Astore (clothing, objects, shoes, paintings) with a real backend on
 [Supabase](https://supabase.com): login is required, prices live on the server
 (not in the page source), and orders are saved to the database.
-
-> Demo only — no real payments are processed.
 
 ## How it works
 
